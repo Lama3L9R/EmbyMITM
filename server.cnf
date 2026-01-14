@@ -1,0 +1,20 @@
+[req]
+emailAddress        = i@lama.icu
+req_extensions      = v3_req
+x509_extensions     = v3_ca
+
+[v3_req]
+basicConstraints=CA:FALSE
+keyUsage = digitalSignature, nonRepudiation, keyEncipherment, dataEncipherment
+subjectAltName = @alt_names
+
+[v3_ca]
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always,issuer:always
+subjectAltName         = email:i@lama.icu
+issuerAltName          = issuer:copy
+
+[alt_names]
+DNS.1 = mb3admin.com
+DNS.2 = www.mb3admin.com
+IP.1 = 127.0.0.1
